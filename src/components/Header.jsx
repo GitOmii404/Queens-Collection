@@ -1,5 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useShopify } from '../context/ShopifyContext';
+import { CURRENCIES } from '../utils/catalogHelpers';
 
 export default function Header({ 
   cartCount, 
@@ -12,6 +14,7 @@ export default function Header({
   onToggleAtmosphere
 }) {
   const location = useLocation();
+  const { currency, setCurrency, customerSession } = useShopify();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeMegaMenu, setActiveMegaMenu] = useState(null);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -176,10 +179,10 @@ export default function Header({
                         HOMEMADE SAREES
                       </h4>
                       <ul className="space-y-2">
-                        <li><Link to="/sarees" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Soft Mulmul Cotton Sarees</Link></li>
-                        <li><Link to="/sarees" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Everyday Handloom Drapes</Link></li>
-                        <li><Link to="/sarees" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Chanderi Silk & Zari Borders</Link></li>
-                        <li><Link to="/sarees" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Festive Banarasi Silks</Link></li>
+                        <li><Link to="/sarees?sub=mulmul" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Soft Mulmul Cotton Sarees</Link></li>
+                        <li><Link to="/sarees?sub=mulmul" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Everyday Handloom Drapes</Link></li>
+                        <li><Link to="/sarees?sub=chanderi" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Chanderi Silk & Zari Borders</Link></li>
+                        <li><Link to="/sarees?sub=banarasi" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Festive Banarasi Silks</Link></li>
                       </ul>
                     </div>
 
@@ -188,9 +191,9 @@ export default function Header({
                         KURTIS & SUITS
                       </h4>
                       <ul className="space-y-2">
-                        <li><Link to="/kurtis" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Jaipur Hand-Block Kurtis</Link></li>
-                        <li><Link to="/kurtis" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Everyday Pure Cotton Sets</Link></li>
-                        <li><Link to="/kurtis" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Festive Anarkali Suits</Link></li>
+                        <li><Link to="/kurtis?sub=daily" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Jaipur Hand-Block Kurtis</Link></li>
+                        <li><Link to="/kurtis?sub=daily" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Everyday Pure Cotton Sets</Link></li>
+                        <li><Link to="/kurtis?sub=anarkali" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Festive Anarkali Suits</Link></li>
                         <li><Link to="/custom-stitching" onClick={closeMenus} className="font-body-md text-[#D4AF37] font-medium hover:text-black text-xs transition-colors block">Custom Blouse Tailoring</Link></li>
                       </ul>
                     </div>
@@ -231,11 +234,11 @@ export default function Header({
                         MEN'S ETHNIC STUDIO
                       </h4>
                       <ul className="space-y-2">
-                        <li><Link to="/men" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Everyday Slub Short Kurtas</Link></li>
-                        <li><Link to="/men" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Festive Cotton-Linen Kurtas</Link></li>
-                        <li><Link to="/men" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Kurta & Churidar Sets</Link></li>
-                        <li><Link to="/men" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Handcrafted Bundis & Nehru Jackets</Link></li>
-                        <li><Link to="/basics" onClick={closeMenus} className="font-body-md text-[#8B6508] font-medium hover:text-black text-xs transition-colors block">Casual Kurtas Under ₹1,499</Link></li>
+                        <li><Link to="/men?sub=casual" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Everyday Slub Short Kurtas</Link></li>
+                        <li><Link to="/men?sub=festive" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Festive Cotton-Linen Kurtas</Link></li>
+                        <li><Link to="/men?sub=sets" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Kurta & Churidar Sets</Link></li>
+                        <li><Link to="/men?sub=festive" onClick={closeMenus} className="font-body-md text-[#555] hover:text-black text-xs transition-colors block">Handcrafted Bundis & Nehru Jackets</Link></li>
+                        <li><Link to="/basics?sub=men" onClick={closeMenus} className="font-body-md text-[#8B6508] font-medium hover:text-black text-xs transition-colors block">Casual Kurtas Under ₹1,499</Link></li>
                       </ul>
                     </div>
 
@@ -308,6 +311,22 @@ export default function Header({
             FESTIVE
           </Link>
 
+          {/* Currency Switcher */}
+          <select
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value)}
+            aria-label="Currency selector"
+            className={`hidden xl:block bg-transparent font-label-caps text-[10px] tracking-wider outline-none cursor-pointer border px-1.5 py-1 ${
+              isHeroOverlay ? 'border-white/30 text-white' : 'border-outline-variant/40 text-primary'
+            }`}
+          >
+            {Object.values(CURRENCIES).map((c) => (
+              <option key={c.code} value={c.code} className="text-black bg-white">
+                {c.code} {c.symbol}
+              </option>
+            ))}
+          </select>
+
           {/* AI Stylist Button */}
           <button 
             onClick={onOpenFindYourLook} 
@@ -326,6 +345,16 @@ export default function Header({
           >
             <span className="material-symbols-outlined text-[20px] sm:text-[22px]">search</span>
           </button>
+
+          {/* Account Icon */}
+          <Link
+            to="/account"
+            onClick={closeMenus}
+            className={`hidden sm:flex p-1.5 sm:p-2 transition-colors items-center gap-1 ${isHeroOverlay ? 'text-white/90 hover:text-[#D4AF37]' : 'text-[#333] hover:text-[#AA771C]'}`}
+            title={customerSession.isLoggedIn ? customerSession.name : 'Patron Account'}
+          >
+            <span className="material-symbols-outlined text-[20px] sm:text-[22px]">person</span>
+          </Link>
 
           {/* Wishlist */}
           <button 
@@ -477,9 +506,27 @@ export default function Header({
                 <Link 
                   to="/journal" 
                   onClick={closeMenus} 
-                  className="flex items-center justify-between py-3 text-white/90 hover:text-[#D4AF37]"
+                  className="flex items-center justify-between py-3 border-b border-white/10 text-white/90 hover:text-[#D4AF37]"
                 >
                   <span>OUR HOME ATELIER STORY</span>
+                  <span className="material-symbols-outlined text-[16px] text-[#A0A0A0]">chevron_right</span>
+                </Link>
+
+                <Link 
+                  to="/track-order" 
+                  onClick={closeMenus} 
+                  className="flex items-center justify-between py-3 border-b border-white/10 text-white/90 hover:text-[#D4AF37]"
+                >
+                  <span>TRACK ORDER & EXCHANGES</span>
+                  <span className="material-symbols-outlined text-[16px] text-[#A0A0A0]">chevron_right</span>
+                </Link>
+
+                <Link 
+                  to="/account" 
+                  onClick={closeMenus} 
+                  className="flex items-center justify-between py-3 text-white/90 hover:text-[#D4AF37]"
+                >
+                  <span>PATRON ACCOUNT & SIZES</span>
                   <span className="material-symbols-outlined text-[16px] text-[#A0A0A0]">chevron_right</span>
                 </Link>
               </nav>

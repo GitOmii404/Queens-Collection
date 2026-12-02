@@ -40,11 +40,13 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-col gap-2 sm:gap-2.5">
-            <h4 className="font-label-caps text-[#D4AF37] text-[11px] sm:text-xs tracking-[0.2em] mb-1 sm:mb-2 uppercase font-semibold">OUR ATELIER</h4>
+            <h4 className="font-label-caps text-[#D4AF37] text-[11px] sm:text-xs tracking-[0.2em] mb-1 sm:mb-2 uppercase font-semibold">OUR ATELIER & CARE</h4>
             <Link to="/journal" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">Home Studio Story</Link>
             <Link to="/custom-stitching" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">Custom Sizing & Tailoring</Link>
-            <Link to="/basics" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">Pure Cotton Basics</Link>
-            <Link to="/festive" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">Festive Celebrations</Link>
+            <Link to="/track-order" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">Track Order & 7-Day Exchange</Link>
+            <Link to="/account" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">Patron Account & Measurements</Link>
+            <Link to="/policies/shipping" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">Shipping & Return Policies</Link>
+            <Link to="/faq" className="text-left font-body-md text-[#A0A0A0] hover:text-[#F9F6F0] text-xs transition-colors">FAQs & Care Guide</Link>
           </div>
 
           <div className="flex flex-col gap-2 sm:gap-2.5">
